@@ -1,0 +1,50 @@
+
+#include <stdlib.h>
+
+int** findFarmland(int** land, int landSize, int* landColSize,
+                   int* returnSize, int** returnColumnSizes) {
+
+    int m = landSize;
+    int n = landColSize[0];
+
+    int** result = (int**)malloc(m * n * sizeof(int*));
+    *returnColumnSizes = (int*)malloc(m * n * sizeof(int));
+
+    *returnSize = 0;
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+
+            if (land[i][j] == 1) {
+
+                int r = i;
+                while (r + 1 < m && land[r + 1][j] == 1) {
+                    r++;
+                }
+
+                int c = j;
+                while (c + 1 < n && land[i][c + 1] == 1) {
+                    c++;
+                }
+
+                result[*returnSize] = (int*)malloc(4 * sizeof(int));
+
+                result[*returnSize][0] = i;
+                result[*returnSize][1] = j;
+                result[*returnSize][2] = r;
+                result[*returnSize][3] = c;
+
+                (*returnColumnSizes)[*returnSize] = 4;
+                (*returnSize)++;
+
+                for (int x = i; x <= r; x++) {
+                    for (int y = j; y <= c; y++) {
+                        land[x][y] = 0;
+                    }
+                }
+            }
+        }
+    }
+
+    return result;
+}
