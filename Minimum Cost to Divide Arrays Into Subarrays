@@ -1,0 +1,44 @@
+#include <stdlib.h>
+#include <limits.h>
+
+long long minimumCost(int* nums, int numsSize,
+                      int* cost, int costSize, int k) {
+    int n = numsSize;
+
+    long long *sumNums = (long long*)calloc(n + 1, sizeof(long long));
+    long long *sumCost = (long long*)calloc(n + 1, sizeof(long long));
+    long long *dp = (long long*)malloc((n + 1) * sizeof(long long));
+
+    for (int i = 0; i < n; i++) {
+        sumNums[i + 1] = sumNums[i] + nums[i];
+        sumCost[i + 1] = sumCost[i] + cost[i];
+    }
+
+    for (int i = 0; i <= n; i++) {
+        dp[i] = LLONG_MAX;
+    }
+
+    dp[0] = 0;
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 0; j < i; j++) {
+
+            long long current =
+                dp[j]
+                + sumNums[i] * (sumCost[i] - sumCost[j])
+                + 1LL * k * (sumCost[n] - sumCost[j]);
+
+            if (current < dp[i]) {
+                dp[i] = current;
+            }
+        }
+    }
+
+    long long answer = dp[n];
+
+    free(sumNums);
+    free(sumCost);
+    free(dp);
+
+    return answer;
+}
