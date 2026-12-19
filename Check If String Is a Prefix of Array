@@ -1,0 +1,28 @@
+#include <stdbool.h>
+#include <string.h>
+
+bool isPrefixString(char* s, char** words,
+                    int wordsSize) {
+    int sLen = strlen(s);
+    int pos = 0;
+
+    for (int i = 0; i < wordsSize; i++) {
+        int len = strlen(words[i]);
+
+        if (pos + len > sLen) {
+            return false;
+        }
+
+        if (strncmp(s + pos, words[i], len) != 0) {
+            return false;
+        }
+
+        pos += len;
+
+        if (pos == sLen) {
+            return true;
+        }
+    }
+
+    return false;
+}
