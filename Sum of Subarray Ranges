@@ -1,0 +1,23 @@
+long long subArrayRanges(int* nums, int numsSize) {
+    long long total = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+        int smallest = nums[i];
+        int largest = nums[i];
+
+        for (int j = i; j < numsSize; j++) {
+
+            if (nums[j] < smallest) {
+                smallest = nums[j];
+            }
+
+            if (nums[j] > largest) {
+                largest = nums[j];
+            }
+
+            total += (long long)largest - smallest;
+        }
+    }
+
+    return total;
+}
