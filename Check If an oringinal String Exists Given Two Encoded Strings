@@ -1,0 +1,76 @@
+#include <stdbool.h>
+#include <string.h>
+
+int memo[41][41][2001];
+char *a, *b;
+int n, m;
+
+bool solve(int i, int j, int diff) {
+    if (i == n && j == m) {
+        return diff == 0;
+    }
+
+    int offset = 1000;
+
+    if (memo[i][j][diff + offset] != -1) {
+        return memo[i][j][diff + offset];
+    }
+
+    bool ans = false;
+
+    if (i < n && a[i] >= '0' && a[i] <= '9') {
+        int num = 0;
+        for (int p = i; p < n && p < i + 3 &&
+             a[p] >= '0' && a[p] <= '9'; p++) {
+            num = num * 10 + (a[p] - '0');
+            if (solve(p + 1, j, diff + num)) {
+                ans = true;
+                goto done;
+            }
+        }
+    }
+
+    if (j < m && b[j] >= '0' && b[j] <= '9') {
+        int num = 0;
+        for (int p = j; p < m && p < j + 3 &&
+             b[p] >= '0' && b[p] <= '9'; p++) {
+            num = num * 10 + (b[p] - '0');
+            if (solve(i, p + 1, diff - num)) {
+                ans = true;
+                goto done;
+            }
+        }
+    }
+
+    if (diff == 0 && i < n && j < m &&
+        a[i] >= 'a' && a[i] <= 'z' &&
+        b[j] >= 'a' && b[j] <= 'z' &&
+        a[i] == b[j]) {
+        ans = solve(i + 1, j + 1, 0);
+    }
+
+    if (diff < 0 && i < n &&
+        a[i] >= 'a' && a[i] <= 'z') {
+        ans = ans || solve(i + 1, j, diff + 1);
+    }
+
+    if (diff > 0 && j < m &&
+        b[j] >= 'a' && b[j] <= 'z') {
+        ans = ans || solve(i, j + 1, diff - 1);
+    }
+
+done:
+    memo[i][j][diff + offset] = ans;
+    return ans;
+}
+
+bool possiblyEquals(char* s1, char* s2) {
+    a = s1;
+    b = s2;
+    n = strlen(s1);
+    m = strlen(s2);
+
+    memset(memo, -1, sizeof(memo));
+
+    return solve(0, 0, 0);
+}
