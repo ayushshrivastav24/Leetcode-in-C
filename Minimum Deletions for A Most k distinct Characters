@@ -1,0 +1,42 @@
+int minDeletion(char* s, int k) {
+    int freq[26] = {0};
+    int distinct = 0;
+    int deletions = 0;
+
+    for (int i = 0; s[i] != '\0'; i++) {
+        freq[s[i] - 'a']++;
+    }
+
+    for (int i = 0; i < 26; i++) {
+        if (freq[i] > 0) {
+            distinct++;
+        }
+    }
+
+    if (distinct <= k) {
+        return 0;
+    }
+
+    while (distinct > k) {
+        int minFreq = 100;
+
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] > 0 && freq[i] < minFreq) {
+                minFreq = freq[i];
+            }
+        }
+
+        deletions += minFreq;
+
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] == minFreq) {
+                freq[i] = 0;
+                break;
+            }
+        }
+
+        distinct--;
+    }
+
+    return deletions;
+}
