@@ -1,0 +1,9 @@
+int bulbSwitch(int n) {
+    int count = 0;
+
+    while ((long long)(count + 1) * (count + 1) <= n) {
+        count++;
+    }
+
+    return count;
+}
