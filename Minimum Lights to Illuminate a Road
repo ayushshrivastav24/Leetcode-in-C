@@ -1,0 +1,40 @@
+int minLights(int* lights, int lightsSize) {
+    int n = lightsSize;
+    int diff[100002] = {0};
+
+    for (int i = 0; i < n; i++) {
+        if (lights[i] > 0) {
+            int l = i - lights[i];
+            int r = i + lights[i];
+
+            if (l < 0) l = 0;
+            if (r >= n) r = n - 1;
+
+            diff[l]++;
+            diff[r + 1]--;
+        }
+    }
+
+    int active = 0;
+    int right = -1;
+    int ans = 0;
+
+    for (int i = 0; i < n; i++) {
+        active += diff[i];
+
+        if (active > 0) {
+            if (i > right)
+                right = i;
+        } 
+        else if (i > right) {
+            // Place additional bulb at i + 1
+            ans++;
+            right = i + 2;
+
+            if (right >= n)
+                right = n - 1;
+        }
+    }
+
+    return ans;
+}
