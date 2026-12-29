@@ -1,0 +1,54 @@
+long long maxProfit(int n, int** edges, int edgesSize,
+                    int* edgesColSize, int* score, int scoreSize) {
+
+    int total = 1 << n;
+
+    int prereq[22] = {0};
+
+    for (int i = 0; i < edgesSize; i++) {
+        int u = edges[i][0];
+        int v = edges[i][1];
+
+        prereq[v] |= (1 << u);
+    }
+
+    long long* dp = (long long*)malloc(total * sizeof(long long));
+
+    for (int i = 0; i < total; i++) {
+        dp[i] = -1;
+    }
+
+    dp[0] = 0;
+
+    for (int mask = 0; mask < total; mask++) {
+
+        if (dp[mask] == -1)
+            continue;
+
+        int pos = __builtin_popcount((unsigned int)mask) + 1;
+
+        for (int i = 0; i < n; i++) {
+
+            if (mask & (1 << i))
+                continue;
+
+            if ((prereq[i] & mask) == prereq[i]) {
+
+                int newMask = mask | (1 << i);
+
+                long long profit =
+                    dp[mask] + (long long)score[i] * pos;
+
+                if (profit > dp[newMask]) {
+                    dp[newMask] = profit;
+                }
+            }
+        }
+    }
+
+    long long answer = dp[total - 1];
+
+    free(dp);
+
+    return answer;
+}
