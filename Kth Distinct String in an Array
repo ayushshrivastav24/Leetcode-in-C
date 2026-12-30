@@ -1,0 +1,27 @@
+#include <string.h>
+
+char* kthDistinct(char** arr, int arrSize, int k) {
+    int count[1000] = {0};
+
+    for (int i = 0; i < arrSize; i++) {
+        for (int j = 0; j < arrSize; j++) {
+            if (strcmp(arr[i], arr[j]) == 0) {
+                count[i]++;
+            }
+        }
+    }
+
+    int distinct = 0;
+
+    for (int i = 0; i < arrSize; i++) {
+        if (count[i] == 1) {
+            distinct++;
+
+            if (distinct == k) {
+                return arr[i];
+            }
+        }
+    }
+
+    return "";
+}
